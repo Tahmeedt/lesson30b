@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+</head>
+
+<body>
+
+    <h2>Login</h2>
+    <form id="myForm">
+        <label>Age:</label>
+        <input type="text" id="number">
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="err" style="font-weight: bold; color: red;"></p>
+
+    <script>
+        var form = document.getElementById("myForm");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            var num = Number(document.getElementById("number").value);
+            var errorMessage = "";
+
+            if (num < 18) {
+                errorMessage = "Your number cannot be less than 18";
+            }
+            if (isNaN(num)) {
+                errorMessage = "Age must be a number"
+            }
+
+            if (errorMessage) {
+                document.getElementById("err").innerHTML = errorMessage;
+            } 
+            else {
+                document.getElementById("err").innerHTML = "";
+                alert("Form has been submitted");
+            }
+        });
+    </script>
+</body>
+
+</html>
